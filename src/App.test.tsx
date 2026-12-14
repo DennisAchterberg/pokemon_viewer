@@ -44,6 +44,29 @@ describe('App', () => {
     expect(screen.getByRole('link', { name: /Pikachu/ })).toBeTruthy()
   })
 
+  it('clears the selected types', async () => {
+    respond({ results: [], pokemon: [] })
+    renderAt('/')
+    const fire = screen.getByRole('button', { name: 'fire', hidden: true })
+    fireEvent.click(fire)
+    expect(fire.getAttribute('aria-pressed')).toBe('true')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Clear', hidden: true }))
+
+    expect(fire.getAttribute('aria-pressed')).toBe('false')
+  })
+
+  it('applies and remembers the chosen theme', () => {
+    respond({ results: [] })
+    renderAt('/')
+    fireEvent.change(screen.getByRole('combobox', { name: 'Theme', hidden: true }), {
+      target: { value: 'rival-blue' },
+    })
+    expect(document.documentElement.dataset.theme).toBe('rival-blue')
+    expect(localStorage.getItem('pokedex-settings')).toContain('rival-blue')
+    localStorage.clear()
+  })
+
   it('shows an error with a retry button when the API fails', async () => {
     respond({}, 404)
     renderAt('/')

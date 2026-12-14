@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { getSpriteUrl } from '../domain/sprites.ts'
+import { getSprite } from '../domain/sprites.ts'
+import { useSettings } from '../settings/context.ts'
 
 export function Sprite({ id, name }: { id: number; name: string }) {
-  const src = getSpriteUrl(id)
+  const { src, pixelArt } = getSprite(id, useSettings().settings.spriteSet)
   // Remember which URL failed, so a different Pokémon gets a fresh attempt.
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
 
@@ -15,7 +16,9 @@ export function Sprite({ id, name }: { id: number; name: string }) {
   }
   return (
     <img
-      className="sprite"
+      // A new element per URL: a reused one shows the old picture while loading.
+      key={src}
+      className={pixelArt ? 'sprite' : 'sprite sprite--smooth'}
       // CORS mode keeps the offline cache small: the browser pads opaque
       // responses to several MB of quota each. Must be set before `src`.
       crossOrigin="anonymous"

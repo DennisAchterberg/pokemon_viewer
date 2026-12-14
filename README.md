@@ -17,9 +17,9 @@ npm run preview   # serve the build, including the service worker
 ## Features
 
 - List of all 1025 Pokémon with search by name or number, generation and type filters
-- Detail view: Info (types, size, Pokédex text, cry), Stats and abilities,
+- Detail view: Info (types, size, Pokédex text, cry, stats, abilities),
   Evolution, Area (encounter locations per game)
-- Gen-3 sprites for #1–386; later Pokémon use newer sprite sets
+- Settings: five themes and nine sprite sets (Gen-3 Emerald by default), stored in the browser
 - Offline: Pokémon you have opened stay available without a connection
   (cries are not cached)
 

@@ -4,7 +4,8 @@ import { titleCase } from '../../domain/format.ts'
 /** Highest possible base stat in the games; used to scale the bars. */
 const MAX_BASE_STAT = 255
 
-export function StatsTab({ pokemon }: { pokemon: Pokemon }) {
+/** Base stat bars and abilities. */
+export function Stats({ pokemon }: { pokemon: Pokemon }) {
   const total = pokemon.stats.reduce((sum, stat) => sum + stat.base_stat, 0)
   return (
     <>

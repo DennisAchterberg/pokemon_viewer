@@ -6,7 +6,7 @@ import { ErrorMessage, Loading } from '../StatusMessage.tsx'
 export function AreaTab({ id }: { id: number }) {
   const encounters = useEncounters(id)
 
-  if (encounters.isError) {
+  if (encounters.isError && !encounters.data) {
     return <ErrorMessage error={encounters.error} onRetry={() => void encounters.refetch()} />
   }
   if (!encounters.data) return <Loading />

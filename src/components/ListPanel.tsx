@@ -14,9 +14,11 @@ export function ListPanel({ selectedId }: { selectedId: number | null }) {
   const [query, setQuery] = useState('')
   const [generation, setGeneration] = useState<number | null>(null)
   const [types, setTypes] = useState<string[]>([])
-  const [highlightedId, setHighlightedId] = useState<number | null>(null)
+  const [highlightedId, setHighlightedId] = useState(selectedId)
   const [previousSelectedId, setPreviousSelectedId] = useState(selectedId)
   const listRef = useRef<HTMLUListElement>(null)
+  // Scroll position set by the app itself, to tell it apart from the user scrolling.
+  const autoScrollTop = useRef<number | null>(null)
   const typeFilter = useTypeSets(types)
 
   const { typeSets } = typeFilter
@@ -25,13 +27,14 @@ export function ListPanel({ selectedId }: { selectedId: number | null }) {
   const preview = entries.find((entry) => entry.id === highlightedId) ??
     entries.find((entry) => entry.id === selectedId) ??
     entries[0]
-  const ready = !index.isPending && !index.isError && typeFilterReady
+  const ready = index.data !== undefined && typeFilterReady
 
   // A newly opened Pokémon takes over the preview. Adjusting state during render
   // is React's recommended alternative to an effect for reacting to a prop change.
   if (selectedId !== previousSelectedId) {
     setPreviousSelectedId(selectedId)
-    setHighlightedId(null)
+    // Keep the last opened one when going back to the list (nothing selected).
+    if (selectedId !== null) setHighlightedId(selectedId)
   }
 
   // Scroll to the open Pokémon if it is out of view (deep link, ▲/▼, evolution).
@@ -41,7 +44,11 @@ export function ListPanel({ selectedId }: { selectedId: number | null }) {
     if (!list || !row) return
     const view = list.getBoundingClientRect()
     const box = row.getBoundingClientRect()
-    if (box.top < view.top || box.bottom > view.bottom) list.scrollTop += box.top - view.top
+    if (box.top < view.top || box.bottom > view.bottom) {
+      list.scrollTop += box.top - view.top
+      // Read back: the browser clamps the value near the end of the list.
+      autoScrollTop.current = list.scrollTop
+    }
   }, [selectedId, ready])
 
   const resetScroll = () => {
@@ -61,6 +68,8 @@ export function ListPanel({ selectedId }: { selectedId: number | null }) {
   // Like the games' cursor: the preview follows the row at the top while scrolling.
   const followScroll = (event: UIEvent<HTMLUListElement>) => {
     const list = event.currentTarget
+    if (list.scrollTop === autoScrollTop.current) return
+    autoScrollTop.current = null
     const rowHeight = list.firstElementChild?.getBoundingClientRect().height
     if (!rowHeight) return
     const entry = entries[Math.round(list.scrollTop / rowHeight)]
@@ -115,6 +124,19 @@ export function ListPanel({ selectedId }: { selectedId: number | null }) {
               </button>
             ))}
           </div>
+          <div className="type-filter__actions">
+            <button
+              type="button"
+              className="button"
+              disabled={types.length === 0}
+              onClick={() => {
+                resetScroll()
+                setTypes([])
+              }}
+            >
+              Clear
+            </button>
+          </div>
         </details>
       </div>
 
@@ -126,7 +148,7 @@ export function ListPanel({ selectedId }: { selectedId: number | null }) {
       )}
 
       <div className="list-area">
-        {index.isError ? (
+        {index.isError && !index.data ? (
           <ErrorMessage error={index.error} onRetry={() => void index.refetch()} />
         ) : typeFilter.error ? (
           <ErrorMessage error={typeFilter.error} onRetry={typeFilter.retry} />

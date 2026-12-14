@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { SettingsDialog } from './SettingsDialog.tsx'
 
 /** The CSS-drawn Pokédex casing around the two screens. */
 export function DeviceShell({ children }: { children: ReactNode }) {
@@ -10,6 +11,7 @@ export function DeviceShell({ children }: { children: ReactNode }) {
         <span className="led led--yellow" aria-hidden="true" />
         <span className="led led--green" aria-hidden="true" />
         <h1 className="shell__title">Pokédex</h1>
+        <SettingsDialog />
       </header>
       <main className="shell__body">{children}</main>
     </div>

@@ -9,7 +9,7 @@ export function EvolutionTab({ url }: { url: string | undefined }) {
   const chain = useEvolutionChain(url)
 
   if (!url) return <p className="card">No evolution data.</p>
-  if (chain.isError) {
+  if (chain.isError && !chain.data) {
     return <ErrorMessage error={chain.error} onRetry={() => void chain.refetch()} />
   }
   if (!chain.data) return <Loading />

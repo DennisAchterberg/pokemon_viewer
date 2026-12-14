@@ -1,22 +1,85 @@
-/* Design tokens. Each color is the reference color with 20% less saturation
-   and more lightness, which gives the pastel look. */
+/* Design tokens. Colors are pastel: reference colors with about 20% less
+   saturation and more lightness. Each theme only redefines the colors. */
+
+/* Classic Red (default) */
 :root {
-  --dex-red: hsl(350 73% 55%);
-  --dex-red-dark: hsl(350 73% 36%);
-  --screen-green: hsl(111 43% 67%);
-  --screen-green-dark: hsl(111 36% 43%);
-  --screen-yellow: hsl(63 65% 75%);
-  --screen-blue: hsl(212 48% 71%);
+  color-scheme: light;
+  --shell: hsl(350 73% 55%);
+  --shell-dark: hsl(350 73% 36%);
+  --title: hsl(60 30% 97%);
+  --title-shadow: var(--shell-dark);
+  --page-bg: var(--shell-dark);
+  --screen: hsl(111 43% 67%);
+  --screen-line: hsl(111 36% 43%);
+  --list-bg: hsl(63 65% 75%);
+  --accent: hsl(212 48% 71%);
+  --surface: hsl(60 30% 97%);
+  --text: hsl(230 20% 18%);
+  --line: hsl(230 20% 18%);
+  --badge-text: hsl(230 20% 18%);
   --lens: hsl(203 79% 67%);
   --led-red: hsl(0 73% 72%);
   --led-yellow: hsl(48 80% 60%);
   --led-green: hsl(137 43% 53%);
-  --cream: hsl(60 30% 97%);
-  --ink: hsl(230 20% 18%);
+
   --radius: 10px;
   --row-height: 44px;
   --font-pixel: 'Press Start 2P', monospace;
   --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+:root[data-theme='rival-blue'] {
+  --shell: hsl(214 52% 53%);
+  --shell-dark: hsl(218 52% 33%);
+  --screen: hsl(205 48% 76%);
+  --screen-line: hsl(208 38% 55%);
+  --list-bg: hsl(220 45% 87%);
+  --accent: hsl(38 72% 70%);
+}
+
+:root[data-theme='emerald-green'] {
+  --shell: hsl(154 43% 42%);
+  --shell-dark: hsl(158 48% 24%);
+  --screen: hsl(140 34% 72%);
+  --screen-line: hsl(150 30% 48%);
+  --list-bg: hsl(96 40% 84%);
+  --accent: hsl(48 68% 68%);
+}
+
+/* Black body with Umbreon's yellow rings and red eyes. */
+:root[data-theme='umbreon-dark'] {
+  color-scheme: dark;
+  --shell: hsl(232 12% 15%);
+  --shell-dark: hsl(48 62% 55%);
+  --title: hsl(48 72% 66%);
+  --title-shadow: hsl(232 14% 5%);
+  --page-bg: hsl(232 14% 8%);
+  --screen: hsl(232 12% 24%);
+  --screen-line: hsl(232 14% 17%);
+  --list-bg: hsl(232 14% 13%);
+  --accent: hsl(48 45% 32%);
+  --surface: hsl(232 12% 21%);
+  --text: hsl(48 30% 92%);
+  --line: hsl(48 45% 50%);
+  --lens: hsl(355 62% 58%);
+}
+
+/* After the Everforest color scheme: soft forest greens on a dark background. */
+:root[data-theme='leafeon-everforest'] {
+  color-scheme: dark;
+  --shell: hsl(163 9% 34%);
+  --shell-dark: hsl(83 26% 55%);
+  --title: hsl(39 40% 80%);
+  --title-shadow: hsl(200 15% 13%);
+  --page-bg: hsl(200 15% 13%);
+  --screen: hsl(150 10% 30%);
+  --screen-line: hsl(160 12% 24%);
+  --list-bg: hsl(204 14% 18%);
+  --accent: hsl(83 26% 28%);
+  --surface: hsl(200 13% 24%);
+  --text: hsl(39 32% 82%);
+  --line: hsl(83 20% 52%);
+  --lens: hsl(39 56% 68%);
 }
 
 [data-type='normal'] {

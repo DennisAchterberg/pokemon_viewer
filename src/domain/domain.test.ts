@@ -4,7 +4,8 @@ import { groupEncounters } from './encounters.ts'
 import { getEvolutionStages } from './evolution.ts'
 import { filterPokemon, type Filters } from './filters.ts'
 import { formatDexNumber, formatName, formatWeight, pickFlavorText } from './format.ts'
-import { getSpriteUrl } from './sprites.ts'
+import { getSprite } from './sprites.ts'
+import { DEFAULT_SETTINGS, parseSettings } from '../settings/settings.ts'
 
 const named = (name: string, url = '') => ({ name, url })
 
@@ -22,16 +23,38 @@ describe('dex ids', () => {
   })
 })
 
-describe('getSpriteUrl', () => {
+describe('getSprite', () => {
   it.each([
-    [1, 'generation-iii/emerald/1.png'],
-    [386, 'generation-iii/emerald/386.png'],
-    [387, 'generation-iv/platinum/387.png'],
-    [494, 'generation-v/black-white/494.png'],
-    [650, 'sprites/pokemon/650.png'],
-  ])('picks the right set for #%i', (id, suffix) => {
-    expect(getSpriteUrl(id).endsWith(suffix)).toBe(true)
+    [1, 'emerald', 'generation-iii/emerald/1.png'],
+    [386, 'emerald', 'generation-iii/emerald/386.png'],
+    [387, 'emerald', 'generation-iv/platinum/387.png'],
+    [494, 'emerald', 'generation-v/black-white/494.png'],
+    [650, 'emerald', 'sprites/pokemon/650.png'],
+    [151, 'red-blue', 'generation-i/red-blue/transparent/151.png'],
+    [152, 'red-blue', 'generation-iii/emerald/152.png'],
+    [1025, 'home', 'other/home/1025.png'],
+  ] as const)('picks the right file for #%i with %s', (id, set, suffix) => {
+    expect(getSprite(id, set).src.endsWith(suffix)).toBe(true)
   })
+
+  it('marks only high-resolution art as smooth', () => {
+    expect(getSprite(1, 'official-artwork').pixelArt).toBe(false)
+    expect(getSprite(1, 'emerald').pixelArt).toBe(true)
+  })
+})
+
+describe('parseSettings', () => {
+  it('keeps valid values', () => {
+    const stored = { theme: 'umbreon-dark', spriteSet: 'crystal' }
+    expect(parseSettings(JSON.stringify(stored))).toEqual(stored)
+  })
+
+  it.each([null, '', 'null', '42', '{broken', '{"theme":"toString","spriteSet":5}'])(
+    'falls back to the defaults for %s',
+    (raw) => {
+      expect(parseSettings(raw)).toEqual(DEFAULT_SETTINGS)
+    },
+  )
 })
 
 describe('format', () => {
@@ -136,6 +159,6 @@ describe('getEvolutionStages', () => {
     })
     expect(stages.map((stage) => stage.length)).toEqual([1, 2])
     expect(stages[0][0].condition).toBeNull()
-    expect(stages[1][0].condition).toBe('Water Stone')
+    expect(stages[1][0].condition).toBe('Use Water Stone')
   })
 })

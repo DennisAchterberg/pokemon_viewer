@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Pokemon, Species } from '../../api/types.ts'
 import { formatHeight, formatWeight, pickFlavorText } from '../../domain/format.ts'
 import { TypeBadge } from '../TypeBadge.tsx'
+import { Stats } from './Stats.tsx'
 
 export function InfoTab({ pokemon, species }: { pokemon: Pokemon; species: Species }) {
   const [cryFailed, setCryFailed] = useState(false)
@@ -42,6 +43,7 @@ export function InfoTab({ pokemon, species }: { pokemon: Pokemon; species: Speci
       <p className="card">
         {pickFlavorText(species.flavor_text_entries) ?? 'No Pokédex entry available.'}
       </p>
+      <Stats pokemon={pokemon} />
     </>
   )
 }

@@ -55,7 +55,7 @@ export function useTypeSets(types: string[]) {
     typeSets: results.flatMap(({ data }) =>
       data ? [new Set(data.pokemon.map(({ pokemon }) => idFromUrl(pokemon.url) ?? 0))] : [],
     ),
-    error: results.find((result) => result.isError)?.error ?? null,
+    error: results.find((result) => result.isError && !result.data)?.error ?? null,
     retry: () => results.forEach((result) => void result.refetch()),
   }
 }

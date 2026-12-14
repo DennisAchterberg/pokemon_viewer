@@ -40,6 +40,26 @@ export interface EvolutionDetail {
   item: NamedResource | null
   held_item: NamedResource | null
   time_of_day: string
+  region?: NamedResource | null
+  required_pokemon_form?: NamedResource | null
+  evolved_pokemon_form?: NamedResource | null
+  gender?: number | null // 1 = female, 2 = male
+  location?: NamedResource | null
+  near_special_rock?: boolean
+  known_move?: NamedResource | null
+  known_move_type?: NamedResource | null
+  min_beauty?: number | null
+  min_affection?: number | null
+  relative_physical_stats?: number | null // sign of Attack minus Defense
+  needs_overworld_rain?: boolean
+  party_species?: NamedResource | null
+  party_type?: NamedResource | null
+  trade_species?: NamedResource | null
+  turn_upside_down?: boolean
+  used_move?: NamedResource | null
+  min_move_count?: number | null
+  min_steps?: number | null
+  min_damage_taken?: number | null
 }
 
 export interface ChainLink {

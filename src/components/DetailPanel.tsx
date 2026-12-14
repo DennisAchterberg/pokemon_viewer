@@ -11,11 +11,10 @@ import {
 import { AreaTab } from './detail/AreaTab.tsx'
 import { EvolutionTab } from './detail/EvolutionTab.tsx'
 import { InfoTab } from './detail/InfoTab.tsx'
-import { StatsTab } from './detail/StatsTab.tsx'
 import { Sprite } from './Sprite.tsx'
 import { ErrorMessage, Loading } from './StatusMessage.tsx'
 
-const TABS = ['Info', 'Stats', 'Evolution', 'Area'] as const
+const TABS = ['Info', 'Evolution', 'Area'] as const
 type Tab = (typeof TABS)[number]
 
 export function DetailPanel({ id }: { id: number }) {
@@ -27,7 +26,7 @@ export function DetailPanel({ id }: { id: number }) {
   useEncounters(id)
   useEvolutionChain(chainUrl)
 
-  const error = pokemon.error ?? species.error
+  const error = (!pokemon.data && pokemon.error) || (!species.data && species.error)
   const name = species.data?.names.find((entry) => entry.language.name === 'en')?.name ?? ''
 
   return (
@@ -84,7 +83,6 @@ export function DetailPanel({ id }: { id: number }) {
         ) : (
           <>
             {tab === 'Info' && <InfoTab key={id} pokemon={pokemon.data} species={species.data} />}
-            {tab === 'Stats' && <StatsTab pokemon={pokemon.data} />}
             {tab === 'Evolution' && <EvolutionTab url={chainUrl} />}
             {tab === 'Area' && <AreaTab id={id} />}
           </>
