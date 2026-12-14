@@ -1,0 +1,75 @@
+/* Design tokens. Each color is the reference color with 20% less saturation
+   and more lightness, which gives the pastel look. */
+:root {
+  --dex-red: hsl(350 73% 55%);
+  --dex-red-dark: hsl(350 73% 36%);
+  --screen-green: hsl(111 43% 67%);
+  --screen-green-dark: hsl(111 36% 43%);
+  --screen-yellow: hsl(63 65% 75%);
+  --screen-blue: hsl(212 48% 71%);
+  --lens: hsl(203 79% 67%);
+  --led-red: hsl(0 73% 72%);
+  --led-yellow: hsl(48 80% 60%);
+  --led-green: hsl(137 43% 53%);
+  --cream: hsl(60 30% 97%);
+  --ink: hsl(230 20% 18%);
+  --radius: 10px;
+  --row-height: 44px;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+[data-type='normal'] {
+  --type-color: hsl(59 17% 68%);
+}
+[data-type='fire'] {
+  --type-color: hsl(26 68% 68%);
+}
+[data-type='water'] {
+  --type-color: hsl(221 66% 74%);
+}
+[data-type='electric'] {
+  --type-color: hsl(48 74% 68%);
+}
+[data-type='grass'] {
+  --type-color: hsl(98 42% 68%);
+}
+[data-type='ice'] {
+  --type-color: hsl(177 37% 80%);
+}
+[data-type='fighting'] {
+  --type-color: hsl(2 53% 68%);
+}
+[data-type='poison'] {
+  --type-color: hsl(301 36% 68%);
+}
+[data-type='ground'] {
+  --type-color: hsl(43 55% 72%);
+}
+[data-type='flying'] {
+  --type-color: hsl(256 65% 84%);
+}
+[data-type='psychic'] {
+  --type-color: hsl(342 75% 73%);
+}
+[data-type='bug'] {
+  --type-color: hsl(67 60% 68%);
+}
+[data-type='rock'] {
+  --type-color: hsl(50 43% 68%);
+}
+[data-type='ghost'] {
+  --type-color: hsl(266 22% 68%);
+}
+[data-type='dragon'] {
+  --type-color: hsl(257 78% 68%);
+}
+[data-type='dark'] {
+  --type-color: hsl(24 18% 68%);
+}
+[data-type='steel'] {
+  --type-color: hsl(240 15% 84%);
+}
+[data-type='fairy'] {
+  --type-color: hsl(330 40% 76%);
+}
